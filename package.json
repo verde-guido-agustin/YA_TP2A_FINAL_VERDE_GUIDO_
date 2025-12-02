@@ -1,0 +1,27 @@
+{
+  "name": "ya_tp2a_martes",
+  "version": "1.0.0",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node .",
+    "dev": "node --watch .",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/osvaldo-ojeda/ya_tp2a_martes.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/osvaldo-ojeda/ya_tp2a_martes/issues"
+  },
+  "homepage": "https://github.com/osvaldo-ojeda/ya_tp2a_martes#readme",
+  "description": "",
+  "dependencies": {
+    "express": "^5.1.0",
+    "pg": "^8.16.3"
+  }
+}

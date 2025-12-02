@@ -1,0 +1,122 @@
+### Registrar Corredor 1 (COR123)
+POST http://localhost:3000/corredores
+Content-Type: application/json
+
+{
+  "id": "COR123",
+  "latitud": -34.6037,
+  "longitud": -58.3816
+}
+
+###
+
+### Registrar Corredor 2 (COR456) - Cerca de COR123 (debería generar alerta)
+POST http://localhost:3000/corredores
+Content-Type: application/json
+
+{
+  "id": "COR456",
+  "latitud": -34.6038,
+  "longitud": -58.3817
+}
+
+###
+
+### Registrar Corredor 3 (ABC789) - Lejos de los demás
+POST http://localhost:3000/corredores
+Content-Type: application/json
+
+{
+  "id": "ABC789",
+  "latitud": -34.7037,
+  "longitud": -58.4816
+}
+
+###
+
+### Actualizar posición de COR123 (mismo ID, nueva posición)
+POST http://localhost:3000/corredores
+Content-Type: application/json
+
+{
+  "id": "COR123",
+  "latitud": -34.6050,
+  "longitud": -58.3830
+}
+
+###
+
+### CASOS DE ERROR
+
+### Error: ID inválido (menos de 6 caracteres)
+POST http://localhost:3000/corredores
+Content-Type: application/json
+
+{
+  "id": "COR12",
+  "latitud": -34.6037,
+  "longitud": -58.3816
+}
+
+###
+
+### Error: ID inválido (más de 6 caracteres)
+POST http://localhost:3000/corredores
+Content-Type: application/json
+
+{
+  "id": "COR1234",
+  "latitud": -34.6037,
+  "longitud": -58.3816
+}
+
+###
+
+### Error: ID con caracteres especiales
+POST http://localhost:3000/corredores
+Content-Type: application/json
+
+{
+  "id": "COR-12",
+  "latitud": -34.6037,
+  "longitud": -58.3816
+}
+
+###
+
+### Error: Latitud fuera de rango
+POST http://localhost:3000/corredores
+Content-Type: application/json
+
+{
+  "id": "COR123",
+  "latitud": 95,
+  "longitud": -58.3816
+}
+
+###
+
+### Error: Longitud no numérica
+POST http://localhost:3000/corredores
+Content-Type: application/json
+
+{
+  "id": "COR123",
+  "latitud": -34.6037,
+  "longitud": "texto"
+}
+
+###
+
+### Error: Campos faltantes
+POST http://localhost:3000/corredores
+Content-Type: application/json
+
+{
+  "id": "COR123"
+}
+
+###
+
+### Ruta no encontrada
+GET http://localhost:3000/ruta-inexistente
